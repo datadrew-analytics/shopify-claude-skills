@@ -1,0 +1,69 @@
+---
+name: google-search-term-waste
+description: Quantifies wasted Google Ads search-term spend as a share of the account's own Search spend and produces a safe negative-keyword list that is cross-checked so no negative blocks a converting query. Use when someone asks "which search terms waste money", "recommend negative keywords", "clean up my search terms", or "where is Google Ads budget leaking".
+---
+
+> **Install the data connection** (free to connect, read-only, about 2 minutes)
+> Claude Code: `claude mcp add --transport http datadrew https://mcp.datadrew.io`
+> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#quickstart).
+> Needs a free Datadrew account with Google Ads connected. **Plan: Free.**
+
+# Google search-term waste
+
+## When to use
+
+- Monthly Google Ads hygiene.
+- After an audit flags search-term waste.
+- Before adding a broad-match keyword.
+
+Datadrew's built-in `gads-search-term-waste` playbook is the full method; ask the assistant to load it.
+
+## Data needed
+
+| Data | Through Datadrew |
+|---|---|
+| Total Search spend, 30 days | `google_ads_run_gaql` (`campaign`, channel = SEARCH) |
+| Search terms with status, cost, clicks, conversions, value | `google_ads_run_gaql` (`search_term_view`) |
+| Account currency | `google_ads_run_gaql` (`customer.currency_code`) |
+| Shopify orders (optional sanity check on conversion counts) | `shopify_run_shopifyql` |
+
+## Method
+
+1. **Denominator:** total Search spend for the last 30 days (cost micros ÷ 1,000,000).
+2. **Pull the top 500 terms by cost.** Report coverage = pulled-term spend ÷ total Search spend.
+3. **Converting set:** every term with conversions > 0. Never sample or truncate this list.
+4. **Waste candidates:** conversions = 0 and cost > the account's own 30-day cost per conversion. If the account has no conversions, stop: check tracking first.
+5. **Theme them:** competitor names, free/cheap/DIY, jobs, informational "how to", wrong product, wrong geography. Total each theme in currency and as % of Search spend.
+6. **Safety cross-check.** For each candidate negative, test it against every converting term by match type: exact blocks only that query; phrase blocks any query containing the sequence; broad blocks any query containing all the words. If it would block a converter, narrow it (usually to exact negatives on the losing queries) or drop it.
+7. **Status.** Skip terms already excluded. Terms with status ADDED are keywords; waste there is a bid/keyword decision, listed separately.
+8. **Freshness.** Terms whose spend is mostly in the last 7 days are "too fresh to condemn".
+9. **Shopify sanity check (optional).** If Google conversions in the window are > Shopify orders, the primary conversion action is probably inflated (page views or add-to-carts as primary). Fix that before trusting any negative.
+
+## Output format
+
+```
+Account · Currency · Window · Coverage: <x>% of Search spend examined
+
+Waste summary: <amount> (<y>% of Search spend) across <n> zero-conversion terms above the floor of <cost per conversion>.
+
+| Theme | Terms | Wasted spend | % of Search spend | Example queries (verbatim) |
+| Negative | Match type | Level (ad group / campaign / shared list) | Blocks | Cross-check result |
+
+Deliberately NOT recommended: <candidate> → would block converting term "<term>" (<n> conversions)
+Too fresh to judge: <list>
+```
+
+## Guardrails
+
+- **Never recommend a negative that matches a converting term.**
+- **Low volume is noise.** Two clicks and no conversion proves nothing.
+- **No external "typical waste %" benchmarks.** Severity is only vs this account's Search spend.
+- **Report queries verbatim.**
+- **Read-only.** The merchant adds negatives in Google Ads.
+
+## Works without Datadrew
+
+Yes. Google Ads → Insights and reports → Search terms, last 30 days, all columns, plus a campaign report for total Search spend. Paste both and run the same method.
+
+---
+Drew, Datadrew's AI ads agent, runs on the same data. [app.datadrew.io](https://app.datadrew.io)

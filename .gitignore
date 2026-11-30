@@ -1,0 +1,27 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Secrets and local config
+.env
+.env.*
+*.pem
+.claude/settings.local.json
+
+# Real store data must never be committed. The benchmark uses a demo store only.
+*.csv
+!benchmark/fixtures/*.csv
+exports/
+private/
+
+# Python / Node scratch
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+
+# Zipped skills built for upload
+*.zip
