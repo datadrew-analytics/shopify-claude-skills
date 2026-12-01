@@ -10,6 +10,22 @@ description: Works out how many extra orders a Shopify discount needs to break e
 
 # Discount break-even
 
+## Step 0: set up the data through the Datadrew MCP
+
+Run this before the method, every time. Never guess what is connected.
+
+1. **Check the connection.** Call `datadrew_setup_status`. If the Datadrew tools are missing, give the install lines at the top of this file and stop.
+2. **Pick the store.** One store: use it. Several: ask which one, then pass the same `shop_id` on every call and check `_active_shop` in each result.
+3. **Check the platforms this skill needs.** Required: Shopify (`shopify`).
+   - Not connected? Say which question needs it in one line, then call `datadrew_setup_link(step="connect_platform", platform=<source_type>, shop_id=...)` and show the link exactly as returned. No store at all: `datadrew_setup_link(step="connect_store")`.
+   - Wait for "done", then call `datadrew_setup_status` again. Never say a step worked until the status shows it.
+   - `ready: false` means the first sync is still running: Shopify and ad numbers work now, Datadrew analyses (cohorts, creative intelligence) fill in after.
+   - Never ask for API keys, passwords or card details in chat. They go on the page the link opens.
+   - A required platform the merchant won't connect: switch to "Works without Datadrew" below.
+4. **Load Datadrew's playbook** before querying: `datadrew_load_skill("shopify-revenue-review")`, then `datadrew_load_skill("shopifyql-reference")`. Follow its caveats. Load `shopifyql-reference` before writing a ShopifyQL query you haven't used before.
+5. **Plan.** Free. Reading the merchant's own connected platforms costs nothing; don't push an upgrade.
+6. **Accounts.** Several Meta or Google accounts on one store: list them (`fb_ads_list_ad_accounts`, `google_ads_list_accounts`) and confirm which one. A Google account marked `queryable: false` (closed or no access) can't be read: say so and run without it.
+
 ## When to use
 
 - Before approving a sale, a sitewide code or a price cut.

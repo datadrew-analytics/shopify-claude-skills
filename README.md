@@ -37,6 +37,8 @@ To switch stores, ask the assistant to list your shops or switch to a named shop
 
 ### 3. Ask
 
+Every skill starts with the same **Step 0**: the assistant calls `datadrew_setup_status`, checks the platforms that skill needs, and if one is missing gives you a one-time connect link (`datadrew_setup_link`) right in the chat. Then it loads Datadrew's own playbook for the analysis (`datadrew_load_skill`) before it queries anything. So a brand-new account can go from "run the out-of-stock check" to a connected store and an answer in one conversation.
+
 > "Run the out-of-stock ad spend check for the last 7 days."
 > "Across all my client stores, which ones had a spend spike or a revenue drop yesterday?"
 
@@ -54,6 +56,7 @@ To switch stores, ask the assistant to list your shops or switch to a named shop
 | [new-vs-returning-by-month](skills/new-vs-returning-by-month/SKILL.md) | Is growth coming from new customers or the base? | Datadrew cohorts | **Paid** | Yes, with an orders export |
 | [sale-post-mortem](skills/sale-post-mortem/SKILL.md) | Did BFCM (or any sale) actually pay? | Shopify + Meta + Google + Klaviyo | Free (richer on paid) | Yes |
 | [discount-break-even](skills/discount-break-even/SKILL.md) | How much lift does a 20% discount need, and did past ones deliver it? | Margin + Shopify history | Free | Yes |
+| [meta-what-changed](skills/meta-what-changed/SKILL.md) | Why did Meta performance move on that day: the store, tracking, a rule, or a person? | Shopify sales, sessions, stock + Meta history | Free | Partly |
 | [meta-account-audit](skills/meta-account-audit/SKILL.md) | What's wrong with my Meta account, tracking first? | Meta + Shopify orders | Free | Partly |
 | [meta-creative-fatigue](skills/meta-creative-fatigue/SKILL.md) | Which creatives to scale, iterate, kill, and what to brief next? | Datadrew creative intelligence | **Paid** | Partly (raw-metric fallback) |
 | [google-search-term-waste](skills/google-search-term-waste/SKILL.md) | Which search terms waste money, and which negatives are safe? | Google Ads | Free | Yes |
@@ -61,10 +64,11 @@ To switch stores, ask the assistant to list your shops or switch to a named shop
 | [agency-morning-check](skills/agency-morning-check/SKILL.md) | Which client stores had a spike, drop or tracking break yesterday? | Every client store in the workspace | Free | Not practically |
 | [monday-client-report](skills/monday-client-report/SKILL.md) | The weekly client review, written | Shopify + Meta + Google + Klaviyo + GA4 | Free (richer on paid) | Yes |
 | [klaviyo-flow-health](skills/klaviyo-flow-health/SKILL.md) | Which flows make money, which are missing or broken? | Klaviyo + Shopify | Free | Yes |
+| [ga4-tracking-health](skills/ga4-tracking-health/SKILL.md) | Is GA4 tracking my Shopify sales well enough to trust its channel reports? | GA4 + Shopify (+ ads, optional) | Free | Yes |
 | [ga4-landing-page-conversion](skills/ga4-landing-page-conversion/SKILL.md) | Which landing pages convert, and where should ads point? | GA4 + Shopify | Free | Yes |
 | [cohort-ltv-by-first-product](skills/cohort-ltv-by-first-product/SKILL.md) | Which first products bring customers back? | Datadrew cohorts | **Paid** | Yes, with work |
 
-Each `SKILL.md` has the same shape: when to use, data needed, a step-by-step method with numeric thresholds, the exact output format, guardrails, and the CSV fallback.
+Each `SKILL.md` has the same shape: Step 0 setup through the Datadrew MCP, when to use, data needed, a step-by-step method with numeric thresholds, the exact output format, guardrails, and the CSV fallback.
 
 ### What these skills will not claim
 
