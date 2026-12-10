@@ -27,5 +27,6 @@
       "type": "http",
       "url": "https://mcp.datadrew.io"
     }
-  }
+  },
+  "privacyPolicyUrl": "https://datadrew.io/privacy-policy"
 }

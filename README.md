@@ -151,4 +151,4 @@ New skills, fixes to thresholds, and benchmark questions are welcome. See [CONTR
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Privacy: [datadrew.io/privacy-policy](https://datadrew.io/privacy-policy).
