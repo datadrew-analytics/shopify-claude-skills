@@ -1,11 +1,11 @@
 ---
 name: profit-roas-by-product
-description: Ranks Shopify products by profit after ad spend instead of by ROAS, using product-level Meta and Google spend, Shopify net sales and the product's unit cost or margin. Use when someone asks "which products actually make money after ads", "what's my break-even ROAS", "should I scale this product", or "is my 3x ROAS profitable".
+description: Ranks Shopify products by profit after ad spend instead of by ROAS, using product-level Meta and Google spend, Shopify net sales and the product's unit cost or margin. Use when someone asks "which products actually make money after ads", "what's my break-even ROAS", "should I scale this product", or "is my 3x ROAS profitable". Not for sales-trend vs ad-spend classification (use hero-dormant-products).
 ---
 
 > **Install the data connection** (free to connect, read-only, about 2 minutes)
 > Claude Code: `claude mcp add --transport http datadrew https://mcp.datadrew.io`
-> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#quickstart).
+> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#install-in-2-minutes).
 > Needs a free Datadrew account with your Shopify store connected. **Plan: Free.**
 
 # Profit-aware ROAS by product

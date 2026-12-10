@@ -1,11 +1,11 @@
 ---
 name: meta-creative-fatigue
-description: Grades Meta ads as scale, healthy, fatiguing, dead or still testing using Datadrew's creative intelligence (paid plan), with a sufficiency floor so thin-data ads are never ranked, and turns the result into kill / scale / iterate lists and 1 to 3 creative briefs. Use when someone asks "which creatives are fatiguing", "what should I kill or scale", "why did this ad stop working", or "what should I brief next".
+description: Grades Meta ads as scale, healthy, fatiguing, dead or still testing using Datadrew's creative intelligence (paid plan), with a sufficiency floor so thin-data ads are never ranked, and turns the result into kill / scale / iterate lists and 1 to 3 creative briefs. Use when someone asks "which creatives are fatiguing", "what should I kill or scale", "why did this ad stop working", or "what should I brief next". Not for account-level tracking and structure (use meta-account-audit).
 ---
 
 > **Install the data connection** (free to connect, read-only, about 2 minutes)
 > Claude Code: `claude mcp add --transport http datadrew https://mcp.datadrew.io`
-> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#quickstart).
+> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#install-in-2-minutes).
 > Needs a Datadrew account with Meta Ads connected. **Plan: Paid (AI Intelligence or above)** for the fatigue, performance verdicts, concepts and labels. The free fallback is in "Works without".
 
 # Meta creative fatigue

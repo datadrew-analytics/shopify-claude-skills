@@ -1,11 +1,11 @@
 ---
 name: meta-account-audit
-description: Evidence-ranked audit of a Meta (Facebook and Instagram) ad account for a Shopify store, checking tracking first, then performance against the account's own 90-day baseline, wasted objectives, breakdowns and structure, and cross-checking Meta's purchases against Shopify orders. Use when someone asks "audit my Meta ads", "where am I wasting Meta spend", "what's wrong with my Facebook ads", or "Meta ads health check".
+description: Evidence-ranked audit of a Meta (Facebook and Instagram) ad account for a Shopify store, checking tracking first, then performance against the account's own 90-day baseline, wasted objectives, breakdowns and structure, and cross-checking Meta's purchases against Shopify orders. Use when someone asks "audit my Meta ads", "where am I wasting Meta spend", "what's wrong with my Facebook ads", or "Meta ads health check". Not for one day's sudden move (use meta-what-changed) or per-creative kill/scale calls (use meta-creative-fatigue).
 ---
 
 > **Install the data connection** (free to connect, read-only, about 2 minutes)
 > Claude Code: `claude mcp add --transport http datadrew https://mcp.datadrew.io`
-> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#quickstart).
+> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#install-in-2-minutes).
 > Needs a free Datadrew account with Shopify and Meta Ads connected. **Plan: Free.**
 
 # Meta account audit

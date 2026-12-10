@@ -1,11 +1,11 @@
 ---
 name: ga4-landing-page-conversion
-description: Ranks a Shopify store's landing pages by sessions, conversion rate and revenue per session from GA4, split by channel, and flags paid-traffic pages that convert below the site's own average, so ad budget stops landing on weak pages. Use when someone asks "which landing pages convert best", "where is my traffic coming from", "why do paid visitors not buy", or "which page should my ads point to".
+description: Ranks a Shopify store's landing pages by sessions, conversion rate and revenue per session from GA4, split by channel, and flags paid-traffic pages that convert below the site's own average, so ad budget stops landing on weak pages. Use when someone asks "which landing pages convert best", "where is my traffic coming from", "why do paid visitors not buy", or "which page should my ads point to". Not for checking whether GA4 numbers can be trusted at all (run ga4-tracking-health first).
 ---
 
 > **Install the data connection** (free to connect, read-only, about 2 minutes)
 > Claude Code: `claude mcp add --transport http datadrew https://mcp.datadrew.io`
-> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#quickstart).
+> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#install-in-2-minutes).
 > Needs a free Datadrew account with Shopify and GA4 connected. **Plan: Free.**
 
 # GA4 landing-page conversion

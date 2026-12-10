@@ -1,0 +1,15 @@
+{
+  "name": "datadrew",
+  "description": "Free Claude skills for Shopify brands and agencies from Datadrew, built on store data plus ad data.",
+  "owner": {
+    "name": "Datadrew",
+    "url": "https://datadrew.io"
+  },
+  "plugins": [
+    {
+      "name": "datadrew-shopify-skills",
+      "source": "./",
+      "description": "17 free Claude skills for Shopify operators and agencies that join store data (orders, inventory, products, margin) with Meta Ads, Google Ads, GA4 and Klaviyo: out-of-stock ad spend, profit ROAS by product, PMax product leaks, sale post-mortems, agency morning checks. Bundles the free, read-only Datadrew MCP."
+    }
+  ]
+}

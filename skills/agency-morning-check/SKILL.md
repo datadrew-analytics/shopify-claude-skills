@@ -1,11 +1,11 @@
 ---
 name: agency-morning-check
-description: One morning scan across every client store an agency has connected, flagging yesterday's spend spikes, revenue drops, ROAS falls, stockouts on advertised products and tracking breaks, ranked so the team knows which client to open first. Use when someone asks "anything on fire across my clients", "which clients had a spend spike or revenue drop yesterday", "agency morning check", or "client health scan".
+description: One morning scan across every client store an agency has connected, flagging yesterday's spend spikes, revenue drops, ROAS falls, stockouts on advertised products and tracking breaks, ranked so the team knows which client to open first. Use when someone asks "anything on fire across my clients", "which clients had a spend spike or revenue drop yesterday", "agency morning check", or "client health scan". Not for a deep dive into one store's bad day (use meta-what-changed) or the weekly client write-up (use monday-client-report).
 ---
 
 > **Install the data connection** (free to connect, read-only, about 2 minutes)
 > Claude Code: `claude mcp add --transport http datadrew https://mcp.datadrew.io`
-> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#quickstart).
+> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#install-in-2-minutes).
 > Needs a free Datadrew account with each client's Shopify store connected in the same workspace. One sign-in reaches every store; each store's data stays separate. **Plan: Free.**
 
 # Agency morning check

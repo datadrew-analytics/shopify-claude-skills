@@ -1,11 +1,11 @@
 ---
 name: hero-dormant-products
-description: Splits a Shopify catalogue into heroes, rising products, dormant products and "organic winners with no ads" by comparing each product's sales trend with the ad spend behind it. Use when someone asks "which products should I advertise", "what's selling without ads", "which products are dying", or "where should new budget go".
+description: Splits a Shopify catalogue into heroes, rising products, dormant products and "organic winners with no ads" by comparing each product's sales trend with the ad spend behind it. Use when someone asks "which products should I advertise", "what's selling without ads", "which products are dying", or "where should new budget go". Not for profit after ad spend (use profit-roas-by-product) or stock-outs (use out-of-stock-ad-spend).
 ---
 
 > **Install the data connection** (free to connect, read-only, about 2 minutes)
 > Claude Code: `claude mcp add --transport http datadrew https://mcp.datadrew.io`
-> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#quickstart).
+> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#install-in-2-minutes).
 > Needs a free Datadrew account with your Shopify store connected. **Plan: Free.**
 
 # Hero and dormant product finder

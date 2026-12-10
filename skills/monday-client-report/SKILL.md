@@ -1,11 +1,11 @@
 ---
 name: monday-client-report
-description: Writes the weekly client review for a Shopify brand (last week vs the week before) from the client's own store, Meta, Google and email data, with top campaigns, top creatives, what changed and three next steps, in a format an agency can send. Use when someone asks "write the Monday report for <client>", "weekly client review", "week-over-week performance summary", or "client update email".
+description: Writes the weekly client review for a Shopify brand (last week vs the week before) from the client's own store, Meta, Google and email data, with top campaigns, top creatives, what changed and three next steps, in a format an agency can send. Use when someone asks "write the Monday report for <client>", "weekly client review", "week-over-week performance summary", or "client update email". Not for the daily triage across all clients (use agency-morning-check).
 ---
 
 > **Install the data connection** (free to connect, read-only, about 2 minutes)
 > Claude Code: `claude mcp add --transport http datadrew https://mcp.datadrew.io`
-> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#quickstart).
+> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#install-in-2-minutes).
 > Needs a free Datadrew account with the client's Shopify store connected. **Plan: Free**, richer on paid (new vs returning split and creative verdicts).
 
 # Monday client report

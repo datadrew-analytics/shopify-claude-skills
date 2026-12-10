@@ -1,11 +1,11 @@
 ---
 name: new-vs-returning-by-month
-description: Shows how much of a Shopify store's revenue, orders and AOV come from new versus returning customers each month, and whether growth is coming from acquisition or from the existing base. Uses Datadrew's computed cohort analytics (paid plan). Use when someone asks "how much revenue is from repeat customers", "are we growing on new customers", or "is retention getting worse".
+description: Shows how much of a Shopify store's revenue, orders and AOV come from new versus returning customers each month, and whether growth is coming from acquisition or from the existing base. Uses Datadrew's computed cohort analytics (paid plan). Use when someone asks "how much revenue is from repeat customers", "are we growing on new customers", or "is retention getting worse". Not for which entry products bring customers back (use cohort-ltv-by-first-product).
 ---
 
 > **Install the data connection** (free to connect, read-only, about 2 minutes)
 > Claude Code: `claude mcp add --transport http datadrew https://mcp.datadrew.io`
-> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#quickstart).
+> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#install-in-2-minutes).
 > Needs a Datadrew account with your Shopify store connected. **Plan: Paid (AI Intelligence or above).** The connection is free; this skill uses a computed analysis that needs a paid plan.
 
 # New vs returning by month

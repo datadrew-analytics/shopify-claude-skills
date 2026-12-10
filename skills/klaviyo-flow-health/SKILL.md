@@ -1,11 +1,11 @@
 ---
 name: klaviyo-flow-health
-description: Ranks a Shopify store's Klaviyo flows and campaigns by revenue per recipient, flags flows that are missing, broken or underperforming, and checks email revenue against Shopify sales so email's share is in context. Use when someone asks "how are my Klaviyo flows doing", "which flows make money", "why did email revenue drop", or "what should I fix in Klaviyo".
+description: Ranks a Shopify store's Klaviyo flows and campaigns by revenue per recipient, flags flows that are missing, broken or underperforming, and checks email revenue against Shopify sales so email's share is in context. Use when someone asks "how are my Klaviyo flows doing", "which flows make money", "why did email revenue drop", or "what should I fix in Klaviyo". Not for a full sale review across ads and email (use sale-post-mortem).
 ---
 
 > **Install the data connection** (free to connect, read-only, about 2 minutes)
 > Claude Code: `claude mcp add --transport http datadrew https://mcp.datadrew.io`
-> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#quickstart).
+> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#install-in-2-minutes).
 > Needs a free Datadrew account with Shopify and Klaviyo connected. **Plan: Free.**
 
 # Klaviyo flow health

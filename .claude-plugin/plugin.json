@@ -1,0 +1,31 @@
+{
+  "name": "datadrew-shopify-skills",
+  "description": "17 free Claude skills for Shopify operators and agencies that join store data (orders, inventory, products, margin) with Meta Ads, Google Ads, GA4 and Klaviyo: out-of-stock ad spend, profit ROAS by product, PMax product leaks, sale post-mortems, agency morning checks. Bundles the free, read-only Datadrew MCP.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Datadrew",
+    "url": "https://datadrew.io"
+  },
+  "homepage": "https://datadrew.io/mcp/",
+  "repository": "https://github.com/datadrew-analytics/shopify-claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "claude-skills",
+    "shopify",
+    "meta-ads",
+    "google-ads",
+    "performance-max",
+    "ga4",
+    "klaviyo",
+    "ecommerce",
+    "agency",
+    "mcp"
+  ],
+  "skills": "./skills",
+  "mcpServers": {
+    "datadrew": {
+      "type": "http",
+      "url": "https://mcp.datadrew.io"
+    }
+  }
+}

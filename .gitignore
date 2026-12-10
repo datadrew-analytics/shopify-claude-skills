@@ -25,3 +25,5 @@ node_modules/
 
 # Zipped skills built for upload
 *.zip
+
+!shopify-claude-skills.zip

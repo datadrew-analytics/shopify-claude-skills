@@ -1,11 +1,11 @@
 ---
 name: sale-post-mortem
-description: Post-mortem for a Shopify sale or promo period (BFCM, a festive sale, a flash sale) that compares the sale window with a clean baseline across Shopify revenue, discounting, products, ad spend and email, and separates real lift from pulled-forward demand. Use when someone asks "how did Black Friday go", "was the sale worth it", "what should we do differently next sale", or "did the discount pay".
+description: Post-mortem for a Shopify sale or promo period (BFCM, a festive sale, a flash sale) that compares the sale window with a clean baseline across Shopify revenue, discounting, products, ad spend and email, and separates real lift from pulled-forward demand. Use when someone asks "how did Black Friday go", "was the sale worth it", "what should we do differently next sale", or "did the discount pay". Not for deciding a discount before launch (use discount-break-even).
 ---
 
 > **Install the data connection** (free to connect, read-only, about 2 minutes)
 > Claude Code: `claude mcp add --transport http datadrew https://mcp.datadrew.io`
-> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#quickstart).
+> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#install-in-2-minutes).
 > Needs a free Datadrew account with your Shopify store connected. **Plan: Free.** The new-vs-returning split and creative fatigue read need a paid plan; the skill runs without them and says so.
 
 # Sale post-mortem (BFCM and other sales)

@@ -1,11 +1,11 @@
 ---
 name: out-of-stock-ad-spend
-description: Finds Meta and Google ad spend that is still pointing at Shopify products that are out of stock or about to run out, by joining live inventory to product-level ad spend. Use when someone asks "am I advertising products I can't ship", "which ads point at sold-out products", "how many days of stock do I have", or before any "scale this product" recommendation.
+description: Finds Meta and Google ad spend that is still pointing at Shopify products that are out of stock or about to run out, by joining live inventory to product-level ad spend. Use when someone asks "am I advertising products I can't ship", "which ads point at sold-out products", "how many days of stock do I have", or before any "scale this product" recommendation. Not for product profitability (use profit-roas-by-product) or broader PMax product waste (use pmax-product-leak).
 ---
 
 > **Install the data connection** (free to connect, read-only, about 2 minutes)
 > Claude Code: `claude mcp add --transport http datadrew https://mcp.datadrew.io`
-> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#quickstart).
+> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#install-in-2-minutes).
 > Needs a free Datadrew account with your Shopify store connected. **Plan: Free.**
 
 # Out-of-stock ad spend check

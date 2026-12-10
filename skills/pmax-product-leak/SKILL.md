@@ -1,11 +1,11 @@
 ---
 name: pmax-product-leak
-description: Finds where Google Performance Max (and Standard Shopping) spend leaks at product level, joining Google's per-product spend and conversions to Shopify stock and margin, so it catches zero-conversion products, out-of-stock products and low-margin products that PMax keeps funding. Use when someone asks "where is PMax wasting money", "which products does Performance Max spend on", "PMax product report", or "should I exclude products from PMax".
+description: Finds where Google Performance Max (and Standard Shopping) spend leaks at product level, joining Google's per-product spend and conversions to Shopify stock and margin, so it catches zero-conversion products, out-of-stock products and low-margin products that PMax keeps funding. Use when someone asks "where is PMax wasting money", "which products does Performance Max spend on", "PMax product report", or "should I exclude products from PMax". Not for Search campaign search-term waste (use google-search-term-waste).
 ---
 
 > **Install the data connection** (free to connect, read-only, about 2 minutes)
 > Claude Code: `claude mcp add --transport http datadrew https://mcp.datadrew.io`
-> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#quickstart).
+> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#install-in-2-minutes).
 > Needs a free Datadrew account with Shopify and Google Ads connected. **Plan: Free.**
 
 # PMax product leak

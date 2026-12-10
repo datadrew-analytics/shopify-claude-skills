@@ -1,11 +1,11 @@
 ---
 name: discount-break-even
-description: Works out how many extra orders a Shopify discount needs to break even on gross profit, then checks the store's own history to see whether past discounts actually delivered that lift. Use when someone asks "should we run 20% off", "does this discount pay for itself", "what's the break-even on a sale", or "price cut vs free shipping".
+description: Works out how many extra orders a Shopify discount needs to break even on gross profit, then checks the store's own history to see whether past discounts actually delivered that lift. Use when someone asks "should we run 20% off", "does this discount pay for itself", "what's the break-even on a sale", or "price cut vs free shipping". Not for judging a sale that already ran (use sale-post-mortem).
 ---
 
 > **Install the data connection** (free to connect, read-only, about 2 minutes)
 > Claude Code: `claude mcp add --transport http datadrew https://mcp.datadrew.io`
-> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#quickstart).
+> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#install-in-2-minutes).
 > Needs a free Datadrew account with your Shopify store connected. **Plan: Free.** Step 1 alone works with no data connection at all.
 
 # Discount break-even

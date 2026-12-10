@@ -1,11 +1,11 @@
 ---
 name: ga4-tracking-health
-description: Checks whether GA4 is tracking a Shopify store's sales properly by comparing GA4 purchases and revenue with Shopify orders day by day, checking which key events are set, and measuring unassigned and direct traffic, so channel reports can be trusted before anyone moves ad budget on them. Use when someone asks "is GA4 tracking my sales right", "why does GA4 show fewer orders than Shopify", "can I trust my channel report", or before any GA4-based budget decision.
+description: Checks whether GA4 is tracking a Shopify store's sales properly by comparing GA4 purchases and revenue with Shopify orders day by day, checking which key events are set, and measuring unassigned and direct traffic, so channel reports can be trusted before anyone moves ad budget on them. Use when someone asks "is GA4 tracking my sales right", "why does GA4 show fewer orders than Shopify", "can I trust my channel report", or before any GA4-based budget decision. Not for ranking landing pages by conversion (use ga4-landing-page-conversion).
 ---
 
 > **Install the data connection** (free to connect, read-only, about 2 minutes)
 > Claude Code: `claude mcp add --transport http datadrew https://mcp.datadrew.io`
-> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#quickstart).
+> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#install-in-2-minutes).
 > Needs a free Datadrew account with Shopify and GA4 connected. **Plan: Free.**
 
 # GA4 tracking health check

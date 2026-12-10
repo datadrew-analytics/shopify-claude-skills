@@ -1,46 +1,59 @@
-# Shopify Claude Skills
+# Shopify Claude Skills: 17 free Claude skills that read your store and your ads together
 
-**Free, open-source Claude skills for Shopify operators and agencies: the checks that need your store data and your ad data together.**
+[![Shopify Claude Skills by Datadrew](banner.png)](https://datadrew.io/mcp/?utm_source=github&utm_content=shopify-claude-skills)
 
-Most "Claude for ads" skills read one ad account. The questions Shopify teams actually ask (am I advertising products I can't ship, which products make money after ads, did the sale pay, which client is on fire this morning) need Shopify orders, inventory and products next to Meta, Google, GA4 and Klaviyo. These skills are written for that join.
+Free, read-only connection to Shopify, Meta Ads, Google Ads, GA4 and Klaviyo. No API keys, no developer token, nothing that can change your store or ads.
 
-Every skill is a plain `SKILL.md` you can read, fork and change. Every skill also says honestly whether it can run on CSV exports without any connector.
+**[Connect Datadrew free →](https://datadrew.io/mcp/?utm_source=github&utm_content=shopify-claude-skills)**
 
----
+Most "Claude for ads" skills read one ad account. The questions Shopify teams actually ask (am I advertising products I can't ship, which products make money after ads, did the sale pay, which client is on fire this morning) need Shopify orders, inventory and products next to Meta, Google, GA4 and Klaviyo. These 17 Claude skills (for Claude Code, Claude Desktop and claude.ai, and usable in ChatGPT and Cursor) are written for that join. Every skill is a plain `SKILL.md` you can read, fork and change, and every skill says honestly whether it runs on CSV exports without any connector. Built by [Datadrew](https://datadrew.io/?utm_source=github&utm_content=shopify-claude-skills).
 
-## Quickstart
+## How every skill is built
 
-### 1. Connect your data (free, read-only, about 2 minutes)
+Each `SKILL.md` follows [the skill standard](SKILL-STANDARD.md):
 
-The skills are built to run on the **Datadrew MCP**: one connection to your Shopify store plus Meta Ads, Google Ads, GA4, Klaviyo and more. **60+ tools across 15 platforms. Free to connect on every plan, including Free. Read-only: nothing on the connection can change your store or ad accounts.**
+1. **When, and when not.** The description names the requests it's for and the neighbouring skill it's not for, so 17 installed skills don't compete.
+2. **Step 0: set up the data.** The skill checks what's connected and, if a platform is missing, gives a one-time connect link in the chat. It never guesses and never asks for keys.
+3. **Written thresholds.** Spend floors, sample minimums and verdict bands are in the file, compared with your own account's history, never memorised industry benchmarks.
+4. **Fixed output.** Named tables and a closed set of verdicts.
+5. **Read-only.** Every skill recommends. None of them changes a store or an ad account.
 
-You need a free Datadrew account at [app.datadrew.io](https://app.datadrew.io) with your Shopify store connected, plus whichever other platforms you want to ask about.
+## Install in 2 minutes
+
+**1. Connect the Datadrew MCP** (free on every plan, read-only, gives Claude your live Shopify, Meta Ads, Google Ads, GA4 and Klaviyo data: 60+ tools across 15 platforms):
+
+```
+claude mcp add --transport http datadrew https://mcp.datadrew.io
+```
 
 | Client | Setup |
 |---|---|
-| **Claude Code** | `claude mcp add --transport http datadrew https://mcp.datadrew.io` |
 | **Claude (web or desktop)** | Settings → Connectors → Add custom connector → name it `Datadrew`, URL `https://mcp.datadrew.io` → Connect, sign in, pick a store |
 | **ChatGPT** (Pro, Business and Enterprise plans) | Settings → Connectors → add a custom connector with the URL `https://mcp.datadrew.io` → sign in → turn it on in the chat's tool menu |
 | **Cursor** (and Windsurf, VS Code, other MCP clients) | Add an MCP server with the URL `https://mcp.datadrew.io` over streamable HTTP. The client signs in through your browser |
 
-To switch stores, ask the assistant to list your shops or switch to a named shop. Access can be revoked at any time from the Datadrew app. Details: [connection guide](https://help.datadrew.io/en/articles/14701074-connecting-datadrew-to-claude-chatgpt-and-other-ai-assistants) · [security and data access](https://help.datadrew.io/en/articles/14701083-about-the-datadrew-mcp-connection-security-data-access-and-revocation).
+You need a free Datadrew account at [app.datadrew.io](https://app.datadrew.io/?utm_source=github&utm_content=shopify-claude-skills) with your Shopify store connected. Access can be revoked at any time from the app. [Connection guide](https://help.datadrew.io/en/articles/14701074-connecting-datadrew-to-claude-chatgpt-and-other-ai-assistants) · [security and data access](https://help.datadrew.io/en/articles/14701083-about-the-datadrew-mcp-connection-security-data-access-and-revocation).
 
-### 2. Add the skills
+**2. Install the skills** as a Claude Code plugin (the Datadrew connector comes bundled):
 
-- **Claude Code:** copy any folder from `skills/` into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project).
-  ```bash
-  git clone <this-repo-url> shopify-claude-skills
-  cp -r shopify-claude-skills/skills/* ~/.claude/skills/
-  ```
-- **Claude (web or desktop):** zip a skill folder and upload it under Settings → Capabilities → Skills.
-- **ChatGPT, Cursor and others:** skills are a Claude format, but each `SKILL.md` is plain Markdown. Paste it into a project's instructions, a custom GPT, or a Cursor rule.
+```
+claude plugin marketplace add datadrew-analytics/shopify-claude-skills
+claude plugin install datadrew-shopify-skills@datadrew
+```
 
-### 3. Ask
+Or copy them by hand:
 
-Every skill starts with the same **Step 0**: the assistant calls `datadrew_setup_status`, checks the platforms that skill needs, and if one is missing gives you a one-time connect link (`datadrew_setup_link`) right in the chat. Then it loads Datadrew's own playbook for the analysis (`datadrew_load_skill`) before it queries anything. So a brand-new account can go from "run the out-of-stock check" to a connected store and an answer in one conversation.
+```bash
+git clone https://github.com/datadrew-analytics/shopify-claude-skills && ./shopify-claude-skills/install.sh
+```
 
-> "Run the out-of-stock ad spend check for the last 7 days."
-> "Across all my client stores, which ones had a spend spike or a revenue drop yesterday?"
+Or download everything: [shopify-claude-skills.zip](shopify-claude-skills.zip). In Claude web or desktop, upload a skill folder as a zip under Settings → Capabilities → Skills. In ChatGPT or Cursor, paste a `SKILL.md` into a project's instructions, a custom GPT or a Cursor rule.
+
+**3. Ask:** "run the out-of-stock ad spend check for the last 7 days", "which products make money after ad spend", "across all my client stores, which ones had a spend spike or a revenue drop yesterday".
+
+Every skill starts with **Step 0**: the assistant calls `datadrew_setup_status`, checks the platforms that skill needs, gives a connect link (`datadrew_setup_link`) for anything missing, and loads Datadrew's own playbook (`datadrew_load_skill`) before it queries anything. A brand-new account can go from "run the out-of-stock check" to a connected store and an answer in one conversation.
+
+**Browse by area:** [Shopify](Claude%20skills%20for%20Shopify/) · [Meta Ads](Claude%20skills%20for%20Meta%20Ads/) · [Google Ads](Claude%20skills%20for%20Google%20Ads/) · [GA4](Claude%20skills%20for%20GA4/) · [Klaviyo](Claude%20skills%20for%20Klaviyo/) · [Agencies](Claude%20skills%20for%20agencies/)
 
 ---
 
@@ -108,7 +121,29 @@ What the connection adds: no weekly exports, the store and every ad platform in 
 
 ## About Datadrew
 
-[Datadrew](https://datadrew.io) is an AI ads agent for Shopify brands, used by 1,000+ Shopify brands. The MCP gives your AI the data. **Drew**, Datadrew's AI ads agent, adds the judgment of an experienced media buyer, runs daily briefs, and on the AI Ads CoPilot plan (early access) can execute approved Meta changes inside the Datadrew app. Start free at [app.datadrew.io](https://app.datadrew.io). MCP hub: [datadrew.io/mcp](https://datadrew.io/mcp/).
+[Datadrew](https://datadrew.io/?utm_source=github&utm_content=shopify-claude-skills) is an AI ads agent for Shopify brands and agencies, used by 1,000+ Shopify brands. The MCP gives your AI the data. **Drew**, Datadrew's AI ads agent, adds the judgment of an experienced media buyer and runs daily briefs. Datadrew is read-only: it recommends, and you make the changes. Start free at [app.datadrew.io](https://app.datadrew.io/?utm_source=github&utm_content=shopify-claude-skills). MCP hub: [datadrew.io/mcp](https://datadrew.io/mcp/?utm_source=github&utm_content=shopify-claude-skills).
+
+## Common questions
+
+**How do I install the skills in Claude Code?** `claude plugin marketplace add datadrew-analytics/shopify-claude-skills`, then `claude plugin install datadrew-shopify-skills@datadrew`. Or run `install.sh`, or copy the `skills/` folders into `~/.claude/skills/`.
+
+**Do the skills need Datadrew?** No. Most run on pasted CSV exports; each skill lists the exports in "Works without Datadrew". With the free connector, Claude reads your live store and ad data itself, across every platform in one chat.
+
+**Is the Datadrew MCP really free?** Yes. Connecting is free on every plan, including Free. Three skills use Datadrew's computed analyses (cohorts, creative intelligence), which need a paid plan; they're marked **Paid** in the table.
+
+**Can it change my ads or my store?** No. The connection is read-only. Skills recommend; a person applies the change.
+
+**Do they work in Cursor, ChatGPT or Claude Desktop?** Yes. The skills are plain Markdown and the connector URL is the same in every client. ChatGPT custom connectors need a Pro, Business or Enterprise plan.
+
+**Does it work for agencies with many client stores?** Yes. One sign-in reaches every store in the workspace, and each store's data stays separate. Start with [agency-morning-check](skills/agency-morning-check/SKILL.md).
+
+**Can I change a threshold?** Yes, edit the number in the `SKILL.md`. That's the point: the rule is in the file, versioned in git.
+
+**Are they free?** Yes, all 17, MIT licensed, no signup to read or use them.
+
+## Support
+
+Questions or a skill you want added: [open an issue](../../issues/new/choose) or email **support@datadrew.io**.
 
 ## Contributing
 

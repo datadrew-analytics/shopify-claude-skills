@@ -1,11 +1,11 @@
 ---
 name: meta-what-changed
-description: Finds out why Meta performance moved on a given day by checking the store side (Shopify sales, stock-outs, site conversion) and the ad side (tracking, automated rules, change history) on one timeline, before anyone blames a budget edit. Use when someone asks "why did my ROAS drop", "what changed in my Meta account", "did someone touch the budgets", "sales fell since Tuesday", or "is it the ads or the store".
+description: Finds out why Meta performance moved on a given day by checking the store side (Shopify sales, stock-outs, site conversion) and the ad side (tracking, automated rules, change history) on one timeline, before anyone blames a budget edit. Use when someone asks "why did my ROAS drop", "what changed in my Meta account", "did someone touch the budgets", "sales fell since Tuesday", or "is it the ads or the store". Not for a full account review (use meta-account-audit) or a scan across many client stores (use agency-morning-check).
 ---
 
 > **Install the data connection** (free to connect, read-only, about 2 minutes)
 > Claude Code: `claude mcp add --transport http datadrew https://mcp.datadrew.io`
-> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#quickstart).
+> Claude web or desktop: Settings → Connectors → Add custom connector → URL `https://mcp.datadrew.io`. ChatGPT (Pro, Business, Enterprise), Cursor and others: see the [quickstart](../../README.md#install-in-2-minutes).
 > Needs a free Datadrew account with Shopify and Meta Ads connected. **Plan: Free.**
 
 # What changed: Meta and the store on one timeline
